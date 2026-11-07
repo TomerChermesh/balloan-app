@@ -1,0 +1,109 @@
+rules_version = '2';
+
+// Balloan — each user may only access users/{uid} and its subcollections. Everything else is denied.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function isShortString(v, minLen, maxLen) {
+      return v is string && v.size() >= minLen && v.size() <= maxLen;
+    }
+
+    function keepsCreatedAt() {
+      return request.resource.data.createdAt == resource.data.createdAt;
+    }
+
+    // ---- users/{userId} ----
+    function isValidUser(d) {
+      return d.keys().hasOnly(['displayName', 'email', 'createdAt', 'updatedAt'])
+        && d.keys().hasAll(['displayName', 'email', 'createdAt', 'updatedAt'])
+        && isShortString(d.displayName, 0, 200)
+        && isShortString(d.email, 0, 320)
+        && d.createdAt is timestamp
+        && d.updatedAt == request.time;
+    }
+
+    // ---- users/{userId}/loans/{loanId} ----
+    function hasValidInterest(d) {
+      return (d.annualInterestType == 'fixed'
+          && d.fixedAnnualRate is number && d.fixedAnnualRate >= 0 && d.fixedAnnualRate <= 100
+          && d.primeSpread == null)
+        || (d.annualInterestType == 'prime'
+          && d.primeSpread is number && d.primeSpread >= -20 && d.primeSpread <= 30
+          && d.fixedAnnualRate == null);
+    }
+
+    function hasValidBalloon(d) {
+      return d.balloonAmount is number
+        && ((d.repaymentMethod in ['amortizing', 'equal_principal'] && d.balloonAmount == 0)
+          || (d.repaymentMethod == 'partial_balloon' && d.balloonAmount > 0 && d.balloonAmount < d.principal)
+          || (d.repaymentMethod == 'full_balloon' && d.balloonAmount == d.principal));
+    }
+
+    function hasValidPenalty(d) {
+      return d.prepaymentPenaltyValue is number && d.prepaymentPenaltyValue >= 0
+        && ((d.prepaymentPenaltyType == 'none' && d.prepaymentPenaltyValue == 0)
+          || d.prepaymentPenaltyType == 'fixed'
+          || (d.prepaymentPenaltyType == 'percentage' && d.prepaymentPenaltyValue <= 100));
+    }
+
+    function isValidLoan(d) {
+      let fields = ['name', 'lender', 'principal', 'annualInterestType', 'fixedAnnualRate', 'primeSpread',
+        'repaymentMethod', 'durationMonths', 'balloonAmount', 'prepaymentPenaltyType', 'prepaymentPenaltyValue',
+        'upfrontFees', 'notes', 'createdAt', 'updatedAt'];
+      return d.keys().hasOnly(fields)
+        && d.keys().hasAll(fields)
+        && isShortString(d.name, 1, 80)
+        && isShortString(d.lender, 1, 80)
+        && d.principal is number && d.principal > 0 && d.principal <= 100000000
+        && hasValidInterest(d)
+        && d.durationMonths is int && d.durationMonths >= 1 && d.durationMonths <= 600
+        && hasValidBalloon(d)
+        && hasValidPenalty(d)
+        && d.upfrontFees is number && d.upfrontFees >= 0 && d.upfrontFees <= 100000000
+        && isShortString(d.notes, 0, 1000)
+        && d.createdAt is timestamp
+        && d.updatedAt == request.time;
+    }
+
+    // ---- users/{userId}/settings/main ----
+    function isValidSettings(d) {
+      return d.keys().hasOnly(['primeRate', 'currency', 'updatedAt'])
+        && d.keys().hasAll(['primeRate', 'currency', 'updatedAt'])
+        && d.primeRate is number && d.primeRate >= 0 && d.primeRate <= 50
+        && d.currency == 'ILS'
+        && d.updatedAt == request.time;
+    }
+
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId)
+        && isValidUser(request.resource.data)
+        && request.resource.data.createdAt == request.time;
+      allow update: if isOwner(userId) && isValidUser(request.resource.data) && keepsCreatedAt();
+      allow delete: if false;
+
+      match /loans/{loanId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && isValidLoan(request.resource.data)
+          && request.resource.data.createdAt == request.time;
+        allow update: if isOwner(userId) && isValidLoan(request.resource.data) && keepsCreatedAt();
+        allow delete: if isOwner(userId);
+      }
+
+      match /settings/{settingsId} {
+        allow read: if isOwner(userId) && settingsId == 'main';
+        allow create, update: if isOwner(userId) && settingsId == 'main' && isValidSettings(request.resource.data);
+        allow delete: if isOwner(userId) && settingsId == 'main';
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
