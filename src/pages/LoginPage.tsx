@@ -46,15 +46,26 @@ export const LoginPage: React.FC = () => {
   }
 
   return (
-    <main className="relative flex min-h-dvh items-center justify-center overflow-hidden px-4 py-12">
+    <main className="relative flex min-h-dvh items-center justify-center overflow-x-hidden px-4 py-8 sm:py-12">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(60%_100%_at_50%_0%,rgba(13,148,136,0.10),transparent)]" aria-hidden />
       <div className="relative w-full max-w-md">
-        <div className="rounded-2xl border bg-card p-8 shadow-[0_1px_2px_rgba(20,40,59,0.04),0_12px_40px_rgba(20,40,59,0.08)] sm:p-10">
+        <div className="rounded-2xl border bg-card px-5 py-7 shadow-[0_1px_2px_rgba(20,40,59,0.04),0_12px_40px_rgba(20,40,59,0.08)] sm:p-10">
           <div className="flex flex-col items-center text-center">
             <BalloanLogo size="lg" />
-            <h1 className="mt-6 text-2xl font-bold tracking-tight text-navy">ההלוואה הנכונה, במבט אחד</h1>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              שמרו הצעות הלוואה, חשבו את העלות האמיתית שלהן והשוו ביניהן בצורה שקופה.
+            <h1 className="mt-6 text-xl font-bold tracking-tight text-navy sm:text-2xl">
+              כמה ההלוואה באמת
+              <br className="sm:hidden" />
+              <span className="hidden sm:inline"> </span>
+              תעלה לכם?
+            </h1>
+            <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
+              <span className="block">
+                שמרו הצעות הלוואה וחשבו את
+                <br className="sm:hidden" />
+                <span className="hidden sm:inline"> </span>
+                העלות האמיתית שלהן.
+              </span>
+              <span className="block">והשוו ביניהן בצורה שקופה.</span>
             </p>
           </div>
 
