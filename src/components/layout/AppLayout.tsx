@@ -1,6 +1,7 @@
 import type * as React from 'react'
 import { Outlet, ScrollRestoration } from 'react-router-dom'
 import { AppHeader } from './AppHeader'
+import { BuyMeACoffeeLink } from './BuyMeACoffeeLink'
 
 export const AppLayout: React.FC = () => {
   return (
@@ -24,6 +25,7 @@ export const AppLayout: React.FC = () => {
           </span>
         </p>
       </footer>
+      <BuyMeACoffeeLink />
     </div>
   )
 }
