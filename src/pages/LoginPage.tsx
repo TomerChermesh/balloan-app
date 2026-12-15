@@ -53,7 +53,7 @@ export const LoginPage: React.FC = () => {
             <BalloanLogo size="lg" />
             <h1 className="mt-6 text-2xl font-bold tracking-tight text-navy">ההלוואה הנכונה, במבט אחד</h1>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              שמרו הצעות הלוואה, חשבו את העלות האמיתית שלהן — כולל הלוואות בלון — והשוו ביניהן בצורה שקופה.
+              שמרו הצעות הלוואה, חשבו את העלות האמיתית שלהן והשוו ביניהן בצורה שקופה.
             </p>
           </div>
 
