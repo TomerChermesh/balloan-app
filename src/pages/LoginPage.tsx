@@ -27,7 +27,8 @@ export const LoginPage: React.FC = () => {
   const { status, signIn } = useAuth()
   const location = useLocation()
   const [pending, setPending] = useState(false)
-  const from = (location.state as { from?: string } | null)?.from ?? '/dashboard'
+  const rawFrom = (location.state as { from?: string } | null)?.from
+  const from = typeof rawFrom === 'string' && rawFrom.startsWith('/') && !rawFrom.startsWith('//') ? rawFrom : '/dashboard'
 
   if (status === 'loading') return <LoadingState className="min-h-dvh" />
   if (status === 'authenticated') return <Navigate to={from} replace />
