@@ -6,6 +6,18 @@ Balloan is a minimal Hebrew (RTL) web app for comparing personal loan offers —
 
 **Stack:** React + Vite + TypeScript, Tailwind CSS v4, shadcn-style Radix components, Lucide, React Router, React Hook Form + Zod, Recharts, Firebase Auth (Google) + Cloud Firestore, Vitest. Hosted as a static SPA on Vercel. No custom backend.
 
+## Screenshots
+
+_Demo offers with made-up lenders; personal details blurred._
+
+| Saved offers | Offer details |
+| --- | --- |
+| ![Dashboard with saved loan offers](docs/screenshots/dashboard.jpg) | ![Offer details with payment breakdown](docs/screenshots/offer.jpg) |
+| **Side-by-side comparison** | **New offer with live calculation** |
+| ![Comparison of three offers](docs/screenshots/compare.jpg) | ![New offer form with live preview](docs/screenshots/new-offer.jpg) |
+
+<p align="center"><img src="docs/screenshots/login.jpg" alt="Google sign-in page" width="70%"></p>
+
 ## Project structure
 
 ```
