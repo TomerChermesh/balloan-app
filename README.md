@@ -159,3 +159,7 @@ Environment variables are inlined at build time, so redeploy after changing them
 - The prime rate is a simulation assumption, held constant for the whole loan term. It defaults to `DEFAULT_PRIME_RATE` in `src/constants/prime.ts` (4.75%, Israel's prime as of November 2026) until the user saves their own value. It is not fetched live; update the constant when the Bank of Israel changes its rate.
 - The early-repayment penalty model is deliberately simplified; real penalties (e.g. capitalization fees) depend on each loan agreement.
 - Comparisons highlight the lowest value per metric but never declare an overall "best" loan, and they warn when offers differ in amount or term.
+
+## License
+
+Copyright © 2026 Tomer Chermesh. All rights reserved. The code is published so you can read it and see how the project is built. It may not be copied, reused or deployed without permission. See [LICENSE](LICENSE).
