@@ -8,8 +8,8 @@ import { formValuesToLoanInput, formValuesToTerms } from '@/utils/loan-form'
 const optionalNumber = z.number().nullable()
 
 const loanFormBaseSchema = z.object({
-  name: z.string().trim().min(1, 'יש להזין שם להצעה').max(MAX_TEXT_LENGTH, `עד ${MAX_TEXT_LENGTH} תווים`),
-  lender: z.string().trim().min(1, 'יש להזין את שם הגוף המלווה').max(MAX_TEXT_LENGTH, `עד ${MAX_TEXT_LENGTH} תווים`),
+  name: z.string().trim().min(1, 'תנו להצעה שם').max(MAX_TEXT_LENGTH, `עד ${MAX_TEXT_LENGTH} תווים`),
+  lender: z.string().trim().min(1, 'מי המלווה? בנק, חברת אשראי או אחר').max(MAX_TEXT_LENGTH, `עד ${MAX_TEXT_LENGTH} תווים`),
   principal: optionalNumber,
   annualInterestType: z.enum(INTEREST_TYPES),
   fixedAnnualRate: optionalNumber,
@@ -29,17 +29,17 @@ export const createLoanFormSchema = (primeRate: number | null) =>
     .superRefine((v, ctx) => {
       const required = (path: keyof LoanFormValues, message: string) => ctx.addIssue({ code: 'custom', path: [path], message })
 
-      if (v.principal === null) required('principal', 'יש להזין סכום הלוואה')
-      if (v.durationMonths === null) required('durationMonths', 'יש להזין תקופה בחודשים')
-      if (v.annualInterestType === 'fixed' && v.fixedAnnualRate === null) required('fixedAnnualRate', 'יש להזין ריבית שנתית')
+      if (v.principal === null) required('principal', 'הזינו את סכום ההלוואה')
+      if (v.durationMonths === null) required('durationMonths', 'הזינו את התקופה בחודשים')
+      if (v.annualInterestType === 'fixed' && v.fixedAnnualRate === null) required('fixedAnnualRate', 'הזינו את הריבית השנתית')
       if (v.annualInterestType === 'prime') {
-        if (primeRate === null) required('primeSpread', 'יש להגדיר תחילה את ריבית הפריים לסימולציה')
-        else if (v.primeSpread === null) required('primeSpread', 'יש להזין מרווח מהפריים (אפשר 0)')
+        if (primeRate === null) required('primeSpread', 'קודם הגדירו ריבית פריים')
+        else if (v.primeSpread === null) required('primeSpread', 'הזינו את המרווח מהפריים (אפשר 0)')
         else if (v.primeSpread < LOAN_LIMITS.minPrimeSpread || v.primeSpread > LOAN_LIMITS.maxPrimeSpread)
           required('primeSpread', `המרווח חייב להיות בין ${LOAN_LIMITS.minPrimeSpread}% ל-${LOAN_LIMITS.maxPrimeSpread}%`)
       }
-      if (v.repaymentMethod === 'partial_balloon' && v.balloonAmount === null) required('balloonAmount', 'יש להזין סכום בלון')
-      if (v.prepaymentPenaltyType !== 'none' && v.prepaymentPenaltyValue === null) required('prepaymentPenaltyValue', 'יש להזין את גובה העמלה')
+      if (v.repaymentMethod === 'partial_balloon' && v.balloonAmount === null) required('balloonAmount', 'הזינו את סכום הבלון')
+      if (v.prepaymentPenaltyType !== 'none' && v.prepaymentPenaltyValue === null) required('prepaymentPenaltyValue', 'הזינו את גובה העמלה')
       if (ctx.issues.length > 0) return
 
       for (const issue of validateLoanTerms(formValuesToTerms(v, primeRate ?? 0))) {

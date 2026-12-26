@@ -10,11 +10,11 @@ export const RouteErrorPage: React.FC = () => {
     <main className="mx-auto flex min-h-dvh max-w-xl items-center px-4">
       <ErrorState
         className="w-full"
-        message={import.meta.env.DEV && error instanceof Error ? `${error.message}\n${error.stack?.slice(0, 600) ?? ''}` : 'אירעה שגיאה בלתי צפויה בטעינת העמוד.'}
+        message={import.meta.env.DEV && error instanceof Error ? `${error.message}\n${error.stack?.slice(0, 600) ?? ''}` : 'העמוד לא נטען. רעננו ונסו שוב.'}
         onRetry={() => window.location.reload()}
         action={
           <Button variant="ghost" onClick={() => window.location.assign('/dashboard')}>
-            ללוח הבקרה
+            להצעות שלי
           </Button>
         }
       />

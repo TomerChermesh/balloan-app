@@ -25,7 +25,7 @@ export const LoanTable: React.FC<LoanTableProps> = ({ items, selectedIds, maxSel
   return (
     <div className="overflow-x-auto rounded-xl border bg-card shadow-[0_1px_2px_rgba(20,40,59,0.04)]">
       <table className="w-full text-sm tabular-nums">
-        <caption className="sr-only">ההצעות השמורות שלך</caption>
+        <caption className="sr-only">ההצעות השמורות שלכם</caption>
         <thead className="border-b bg-muted/50 text-xs text-muted-foreground">
           <tr>
             <th scope="col" className="w-10 px-3 py-3">

@@ -172,7 +172,7 @@ export const LoanForm: React.FC<LoanFormProps> = ({
             <Field id="name" label="שם ההצעה" error={errors.name?.message} hint="למשל: הלוואה לרכב — הצעה א׳">
               <Input {...register('name')} {...aria('name', errors.name?.message)} maxLength={80} autoComplete="off" />
             </Field>
-            <Field id="lender" label="הגוף המלווה" error={errors.lender?.message} hint="בנק, חברת אשראי או גוף אחר">
+            <Field id="lender" label="המלווה" error={errors.lender?.message} hint="בנק, חברת אשראי או גוף אחר">
               <Input {...register('lender')} {...aria('lender', errors.lender?.message)} maxLength={80} autoComplete="off" />
             </Field>
           </div>
@@ -235,7 +235,7 @@ export const LoanForm: React.FC<LoanFormProps> = ({
           {isPrime && (
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-dashed bg-muted/40 p-3 text-sm">
               {primeRate === null ? (
-                <span className="text-muted-foreground">כדי לחשב הלוואה צמודת פריים, יש להגדיר ריבית פריים לסימולציה.</span>
+                <span className="text-muted-foreground">כדי לחשב הלוואה צמודת פריים, הגדירו ריבית פריים.</span>
               ) : (
                 <span>
                   <span className="text-muted-foreground">ריבית אפקטיבית נוכחית: </span>
@@ -271,7 +271,7 @@ export const LoanForm: React.FC<LoanFormProps> = ({
               const method = values.repaymentMethod
               const hint =
                 method === 'partial_balloon'
-                  ? 'הסכום שיפרע בתשלום אחד בסוף התקופה, בנוסף לתשלום החודשי האחרון. חייב להיות קטן מסכום ההלוואה.'
+                  ? 'הסכום שמשלמים בבת אחת בסוף התקופה, מעבר לתשלום החודשי האחרון. קטן מסכום ההלוואה.'
                   : method === 'full_balloon'
                     ? 'בבלון מלא כל הקרן נפרעת בסוף התקופה.'
                     : 'אין תשלום בלון בשיטת החזר זו.'
@@ -380,11 +380,11 @@ export const LoanForm: React.FC<LoanFormProps> = ({
             <CardDescription>מתעדכן תוך כדי הקלדה</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            {preview === null && <p className="rounded-lg bg-muted/60 p-4 text-sm text-muted-foreground">מלאו סכום, ריבית ותקופה כדי לראות את החישוב.</p>}
+            {preview === null && <p className="rounded-lg bg-muted/60 p-4 text-sm text-muted-foreground">מלאו סכום, ריבית ותקופה, והחישוב יופיע כאן.</p>}
             {preview?.status === 'missing-prime' && (
               <Alert variant="warning">
                 <AlertCircleIcon />
-                <span>יש להגדיר ריבית פריים לסימולציה כדי לחשב הלוואה צמודת פריים.</span>
+                <span>הגדירו ריבית פריים כדי לחשב הלוואה צמודת פריים.</span>
               </Alert>
             )}
             {preview?.status === 'invalid' && (

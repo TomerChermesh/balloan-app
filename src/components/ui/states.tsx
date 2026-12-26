@@ -86,9 +86,7 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
 }) => {
   return (
     <div className={cn('flex flex-col items-center justify-center gap-4 rounded-xl border border-dashed bg-card px-6 py-14 text-center', className)}>
-      <div className="flex size-14 items-center justify-center rounded-2xl bg-accent text-primary">
-        <Icon className="size-7" aria-hidden />
-      </div>
+      <Icon className="size-8 text-primary" aria-hidden strokeWidth={1.5} />
       <div className="space-y-1.5">
         <h2 className="text-xl font-semibold">{title}</h2>
         <div className="mx-auto max-w-md text-sm leading-relaxed text-muted-foreground">{description}</div>

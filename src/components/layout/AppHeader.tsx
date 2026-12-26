@@ -18,9 +18,9 @@ const navLinkClass = ({ isActive }: { isActive: boolean }) =>
 export const AppHeader: React.FC = () => {
   const { primeRate, settings } = useUserData()
   return (
-    <header className="sticky top-0 z-40 border-b bg-card/90 backdrop-blur supports-[backdrop-filter]:bg-card/75">
+    <header className="sticky top-0 z-40 border-b bg-card">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:px-6">
-        <Link to="/dashboard" className="shrink-0 rounded-lg focus-visible:ring-[3px] focus-visible:ring-ring/40 focus-visible:outline-none" aria-label="Balloan — לוח הבקרה">
+        <Link to="/dashboard" className="shrink-0 rounded-lg focus-visible:ring-[3px] focus-visible:ring-ring/40 focus-visible:outline-none" aria-label="Balloan — ההצעות שלי">
           <BalloanLogo />
         </Link>
         <nav className="ms-4 hidden items-center gap-1 md:flex" aria-label="ניווט ראשי">
@@ -42,10 +42,10 @@ export const AppHeader: React.FC = () => {
                   'hidden cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/40 focus-visible:outline-none sm:inline-flex',
                   primeRate === null && 'border-amber-300 bg-warning text-warning-foreground hover:bg-amber-100',
                 )}
-                title="ריבית הפריים שמשמשת לסימולציה — הנחת עבודה שלכם"
+                title="ריבית הפריים שהחישובים מניחים. אתם קובעים אותה."
               >
                 <TrendingUpIcon className="size-3.5" aria-hidden />
-                {primeRate === null ? 'הגדרת פריים לסימולציה' : <>פריים (הנחה): {formatPercent(primeRate)}</>}
+                {primeRate === null ? 'הגדרת ריבית פריים' : <>פריים (הנחה): {formatPercent(primeRate)}</>}
               </button>
             </PrimeRateDialog>
           )}

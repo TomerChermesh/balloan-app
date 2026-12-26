@@ -35,7 +35,7 @@ const PrimeRateForm: React.FC<PrimeRateFormProps> = ({ onDone }) => {
     setSaving(true)
     try {
       await savePrimeRate(uid, value)
-      toast.success('ריבית הפריים לסימולציה עודכנה')
+      toast.success('ריבית הפריים עודכנה. כל ההצעות הצמודות חושבו מחדש.')
       onDone()
     } catch (e) {
       toast.error(getErrorMessage(e))
@@ -83,7 +83,7 @@ const PrimeRateForm: React.FC<PrimeRateFormProps> = ({ onDone }) => {
       <Alert>
         <InfoIcon />
         <span>
-          בגרסה זו החישוב מניח שריבית הפריים נשארת קבועה לאורך כל תקופת ההלוואה. בפועל היא עשויה להשתנות. את הריבית העדכנית ניתן למצוא באתר בנק ישראל.
+          החישוב מניח שהפריים לא משתנה לאורך כל ההלוואה. בפועל הוא משתנה. את הריבית העדכנית תמצאו באתר בנק ישראל.
         </span>
       </Alert>
       <DialogFooter>

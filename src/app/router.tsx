@@ -1,4 +1,4 @@
-import { Navigate, createBrowserRouter } from 'react-router-dom'
+import { createBrowserRouter } from 'react-router-dom'
 import { AppLayout } from '@/components/layout/AppLayout'
 import { ProtectedRoute } from '@/components/layout/ProtectedRoute'
 import { LoadingState } from '@/components/ui/states'
@@ -6,6 +6,7 @@ import { NotFoundPage } from '@/pages/NotFoundPage'
 import { RouteErrorPage } from './RouteErrorPage'
 
 export const router = createBrowserRouter([
+  { path: '/', lazy: async () => ({ Component: (await import('@/pages/LoginPage')).LoginPage }) },
   { path: '/login', lazy: async () => ({ Component: (await import('@/pages/LoginPage')).LoginPage }) },
   {
     element: <ProtectedRoute />,
@@ -15,7 +16,6 @@ export const router = createBrowserRouter([
         element: <AppLayout />,
         hydrateFallbackElement: <LoadingState />,
         children: [
-          { index: true, element: <Navigate to="/dashboard" replace /> },
           { path: '/dashboard', lazy: async () => ({ Component: (await import('@/pages/DashboardPage')).DashboardPage }) },
           { path: '/loans/new', lazy: async () => ({ Component: (await import('@/pages/NewLoanPage')).NewLoanPage }) },
           { path: '/loans/:loanId', lazy: async () => ({ Component: (await import('@/pages/LoanDetailsPage')).LoanDetailsPage }) },

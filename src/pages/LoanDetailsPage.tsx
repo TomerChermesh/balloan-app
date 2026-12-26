@@ -211,7 +211,7 @@ export const LoanDetailsPage: React.FC = () => {
       {outcome?.status === 'missing-prime' && (
         <Alert variant="warning" className="mb-6 items-center">
           <AlertTriangleIcon />
-          <span className="flex-1">זוהי הלוואה צמודת פריים. כדי לחשב אותה יש להגדיר ריבית פריים לסימולציה.</span>
+          <span className="flex-1">זו הלוואה צמודת פריים. הגדירו ריבית פריים כדי לראות את החישוב.</span>
           <PrimeRateDialog>
             <Button size="sm" variant="outline">
               הגדרת פריים
