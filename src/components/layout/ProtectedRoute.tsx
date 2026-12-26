@@ -9,7 +9,7 @@ export const ProtectedRoute: React.FC = () => {
   const { status, user } = useAuth()
   const location = useLocation()
 
-  if (status === 'loading') return <LoadingState label="מאמת התחברות…" className="min-h-dvh" />
+  if (status === 'loading') return <LoadingState label="מתחברים…" className="min-h-dvh" />
   if (status !== 'authenticated' || !user) {
     return <Navigate to="/login" replace state={{ from: location.pathname + location.search }} />
   }

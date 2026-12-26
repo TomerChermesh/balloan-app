@@ -123,8 +123,8 @@ export const ComparePage: React.FC = () => {
                       <span className="block truncate text-xs text-muted-foreground">
                         {unavailable
                           ? outcome.status === 'missing-prime'
-                            ? 'נדרשת הגדרת ריבית פריים'
-                            : 'נתונים לא תקינים'
+                            ? 'צריך להגדיר ריבית פריים'
+                            : 'יש שדה לא תקין'
                           : `${loan.lender} · ${formatCurrency(loan.principal)} · ${formatMonths(loan.durationMonths).split(' (')[0]}`}
                       </span>
                     </span>
@@ -152,8 +152,8 @@ export const ComparePage: React.FC = () => {
                       : 'להצעות יש תקופות שונות.'}
                 </p>
                 <p className="mt-0.5">
-                  סך הריבית ועלות המימון אינם ניתנים להשוואה ישירה: הלוואה גדולה או ארוכה יותר תצבור יותר ריבית גם אם היא זולה יותר בפועל. כדאי להשוות גם את
-                  הריבית האפקטיבית ואת התשלום החודשי.
+                  לכן סך הריבית ועלות המימון לא מספרים את כל הסיפור: הלוואה גדולה או ארוכה יותר צוברת יותר ריבית גם כשהיא זולה יותר. השוו גם את הריבית
+                  האפקטיבית ואת התשלום החודשי.
                 </p>
               </div>
             </Alert>

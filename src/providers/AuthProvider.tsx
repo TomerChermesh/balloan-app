@@ -45,7 +45,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       signIn: signInWithGoogle,
       signOut: async () => {
         await signOut()
-        toast.success('התנתקת בהצלחה')
+        toast.success('התנתקתם מהחשבון')
       },
     }),
     [status, user],

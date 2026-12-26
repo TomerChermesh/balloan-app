@@ -16,7 +16,7 @@ export const AppLayout: React.FC = () => {
       </main>
       <footer className="border-t py-6 text-center text-xs text-muted-foreground">
         <p className="mx-auto max-w-5xl px-4">
-          Balloan הוא כלי סימולציה בלבד ואינו מהווה ייעוץ פיננסי. החישובים מבוססים על הנתונים שהזנתם ועל הנחות מפושטות.
+          Balloan הוא כלי סימולציה, לא ייעוץ פיננסי. החישובים מבוססים על הנתונים שהזנתם ועל הנחות מפושטות.
           <span aria-hidden className="mx-2 text-border">
             |
           </span>

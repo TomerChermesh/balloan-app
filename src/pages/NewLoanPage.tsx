@@ -17,7 +17,7 @@ export const NewLoanPage: React.FC = () => {
 
   return (
     <>
-      <PageHeader title="הוספת הצעת הלוואה" description="הזינו את פרטי ההצעה כפי שקיבלתם מהגוף המלווה. החישוב מתעדכן תוך כדי הקלדה." back={<BackLink to="/dashboard" label="חזרה להצעות" />} />
+      <PageHeader title="הוספת הצעת הלוואה" description="העתיקו את הפרטים מההצעה שקיבלתם. החישוב מתעדכן בזמן שאתם מקלידים." back={<BackLink to="/dashboard" label="חזרה להצעות" />} />
       <LoanForm
         defaultValues={EMPTY_LOAN_FORM}
         submitLabel="שמירת ההצעה"

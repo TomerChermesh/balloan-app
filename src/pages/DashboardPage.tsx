@@ -1,4 +1,4 @@
-import { AlertTriangleIcon, BarChart3Icon, CoinsIcon, FileStackIcon, GitCompareArrowsIcon, PlusIcon, WalletIcon, XIcon } from 'lucide-react'
+import { AlertTriangleIcon, FileStackIcon, GitCompareArrowsIcon, PlusIcon, XIcon } from 'lucide-react'
 import type * as React from 'react'
 import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
@@ -56,8 +56,7 @@ export const DashboardPage: React.FC = () => {
         title="עדיין אין הצעות שמורות"
         description={
           <>
-            קיבלתם הצעת הלוואה מהבנק או מחברת אשראי? הוסיפו אותה כאן כדי לראות את התשלום החודשי, את סך הריבית ואת השפעת הבלון — ואז השוו בין
-            הצעות.
+            הוסיפו הצעה שקיבלתם מבנק או מחברת אשראי, ותראו את התשלום החודשי, את סך הריבית ואת מה שהבלון עושה לעלות. מהצעה שנייה אפשר כבר להשוות.
           </>
         }
         className="py-20"
@@ -70,14 +69,9 @@ export const DashboardPage: React.FC = () => {
           </Button>
         }
       >
-        <ol className="mt-4 grid w-full max-w-2xl gap-3 text-start text-sm sm:grid-cols-3">
-          {['הזינו סכום, ריבית, תקופה ושיטת החזר', 'קבלו לוח סילוקין ועלות מימון מלאה', 'השוו בין 2–4 הצעות ובדקו פירעון מוקדם'].map((step, i) => (
-            <li key={step} className="flex gap-3 rounded-lg bg-muted/50 p-3">
-              <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-white">{i + 1}</span>
-              <span className="text-muted-foreground">{step}</span>
-            </li>
-          ))}
-        </ol>
+        <p className="mt-2 max-w-md text-sm text-muted-foreground">
+          תצטרכו את הסכום, הריבית, התקופה ושיטת ההחזר. עמלות ובלון אפשר להוסיף אם יש.
+        </p>
       </EmptyState>
     )
   }
@@ -94,12 +88,12 @@ export const DashboardPage: React.FC = () => {
 
   return (
     <>
-      <PageHeader title="ההצעות שלי" description="כל הצעות ההלוואה ששמרתם, עם חישוב עדכני לפי הנתונים שהזנתם." />
+      <PageHeader title="ההצעות שלי" description="כל ההצעות ששמרתם, מחושבות מחדש בכל פעם שמשהו משתנה." />
 
       {needsPrime && (
         <Alert variant="warning" className="mb-6 items-center">
           <AlertTriangleIcon />
-          <span className="flex-1">חלק מההצעות צמודות פריים. כדי לחשב אותן יש להגדיר ריבית פריים לסימולציה.</span>
+          <span className="flex-1">חלק מההצעות צמודות פריים. הגדירו ריבית פריים כדי לראות את החישוב שלהן.</span>
           <PrimeRateDialog>
             <Button size="sm" variant="outline">
               הגדרת פריים
@@ -109,17 +103,15 @@ export const DashboardPage: React.FC = () => {
       )}
 
       <section aria-label="סיכום" className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-        <MetricCard className="col-span-2 sm:col-span-1" icon={FileStackIcon} label="הצעות שמורות" value={loans.length} />
+        <MetricCard className="col-span-2 sm:col-span-1" label="הצעות שמורות" value={loans.length} />
         <MetricCard
-          icon={WalletIcon}
-          label="התשלום החודשי הראשון הנמוך"
+          label="התשלום הראשון הנמוך ביותר"
           value={lowestPayment ? formatCurrency(lowestPayment.value) : '—'}
           hint={lowestPayment?.loan.name}
           info="תשלום חודשי נמוך אינו בהכרח זול יותר — לעתים הוא נובע מבלון גדול או מתקופה ארוכה."
         />
         <MetricCard
-          icon={CoinsIcon}
-          label="עלות המימון הנמוכה"
+          label="עלות המימון הנמוכה ביותר"
           value={lowestCost ? formatCurrency(lowestCost.value) : '—'}
           hint={lowestCost?.loan.name}
           info="ריבית + עמלות. השוואה הוגנת רק בין הצעות בסכום ובתקופה דומים."
@@ -127,11 +119,10 @@ export const DashboardPage: React.FC = () => {
         <div className="col-span-2 flex flex-col justify-between gap-3 rounded-xl border border-primary/25 bg-accent/40 p-4 sm:col-span-3 lg:col-span-1">
           <div>
             <div className="flex items-center gap-1.5 text-xs font-medium text-accent-foreground">
-              <BarChart3Icon className="size-3.5" aria-hidden />
               השוואת הצעות
             </div>
             <p className="mt-1 text-sm text-muted-foreground" aria-live="polite">
-              {selectedIds.size === 0 ? `סמנו ${MIN_COMPARE}–${MAX_COMPARE} הצעות ברשימה` : `נבחרו ${selectedIds.size} מתוך ${MAX_COMPARE} לכל היותר`}
+              {selectedIds.size === 0 ? `סמנו ${MIN_COMPARE}–${MAX_COMPARE} הצעות ברשימה` : `סימנתם ${selectedIds.size} (עד ${MAX_COMPARE})`}
             </p>
           </div>
           <div className="flex gap-2">

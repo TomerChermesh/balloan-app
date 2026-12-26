@@ -12,11 +12,11 @@ export const NotFoundPage: React.FC = () => {
       <EmptyState
         icon={CompassIcon}
         title="העמוד לא נמצא"
-        description="הקישור שגוי או שהעמוד הוסר."
+        description="אולי הקישור שגוי, ואולי העמוד הוסר."
         className="w-full"
         action={
           <Button asChild>
-            <Link to="/dashboard">ללוח הבקרה</Link>
+            <Link to="/dashboard">להצעות שלי</Link>
           </Button>
         }
       />

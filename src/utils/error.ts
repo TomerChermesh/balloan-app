@@ -36,16 +36,16 @@ export const getErrorKind = (error: unknown): AppErrorKind => {
 export const getErrorMessage = (error: unknown): string => {
   switch (getErrorKind(error)) {
     case 'permission-denied':
-      return 'אין לך הרשאה לגשת למידע הזה.'
+      return 'אין לכם הרשאה לצפות במידע הזה.'
     case 'not-found':
-      return 'הפריט המבוקש לא נמצא. ייתכן שנמחק.'
+      return 'לא מצאנו את מה שחיפשתם. ייתכן שזה נמחק.'
     case 'network':
-      return 'נראה שיש בעיית חיבור לרשת. בדקו את החיבור ונסו שוב.'
+      return 'אין חיבור לאינטרנט. בדקו את החיבור ונסו שוב.'
     case 'unauthenticated':
-      return 'פג תוקף ההתחברות. יש להתחבר מחדש.'
+      return 'ההתחברות פגה. התחברו שוב.'
     case 'cancelled':
       return 'ההתחברות בוטלה.'
     case 'unknown':
-      return 'אירעה שגיאה לא צפויה. נסו שוב.'
+      return 'משהו השתבש. נסו שוב.'
   }
 }
