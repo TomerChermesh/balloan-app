@@ -16,11 +16,19 @@ import type { AuthUser } from '@/types/auth'
 
 export const subscribeToAuth = (callback: (user: User | null) => void): (() => void) => onAuthStateChanged(getFirebaseAuth(), callback)
 
+/** True when running as an installed home-screen app, where a sign-in popup can't report back to the page. */
+const isStandaloneApp = (): boolean =>
+  window.matchMedia('(display-mode: standalone)').matches || (navigator as Navigator & { standalone?: boolean }).standalone === true
+
 export const signInWithGoogle = async (): Promise<void> => {
   const auth = getFirebaseAuth()
   await setPersistence(auth, browserLocalPersistence)
   const provider = new GoogleAuthProvider()
   provider.setCustomParameters({ prompt: 'select_account' })
+  if (isStandaloneApp()) {
+    await signInWithRedirect(auth, provider)
+    return
+  }
   try {
     await signInWithPopup(auth, provider)
   } catch (error) {
@@ -32,7 +40,7 @@ export const signInWithGoogle = async (): Promise<void> => {
   }
 }
 
-/** Surfaces errors from a redirect sign-in (used when the popup is blocked). */
+/** Surfaces errors from a redirect sign-in (home-screen app, or when the popup is blocked). */
 export const completeRedirectSignIn = async (): Promise<void> => {
   await getRedirectResult(getFirebaseAuth())
 }
