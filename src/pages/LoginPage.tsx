@@ -266,7 +266,7 @@ export const LoginPage: React.FC = () => {
               <div>
                 <h3 className="text-lg font-semibold text-navy">מה קורה עם הנתונים</h3>
                 <p className="mt-2 max-w-md leading-relaxed text-muted-foreground">
-                  מתחברים עם חשבון Google. ההצעות נשמרות בחשבון שלכם, ורק אתם יכולים לקרוא אותן או לשנות אותן.
+                  מתחברים עם חשבון Google. ההצעות נשמרות בחשבון שלכם, ורק אתם יכולים לקרוא אותן או לשנות אותן. <a href="/privacy.html" className="text-primary underline-offset-4 hover:underline">מדיניות הפרטיות</a>
                 </p>
               </div>
             </div>
@@ -285,8 +285,16 @@ export const LoginPage: React.FC = () => {
       <footer className="border-t py-8 text-sm text-muted-foreground">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p>Balloan הוא כלי סימולציה, לא ייעוץ פיננסי. החישובים מניחים ריבית נומינלית, ללא הצמדה למדד.</p>
-          <p dir="ltr" className="whitespace-nowrap">
-            © 2026 by Tomer Chermesh
+          <p className="flex items-center gap-4 whitespace-nowrap">
+            <a href="/privacy.html" className="underline-offset-4 hover:text-foreground hover:underline">
+              פרטיות
+            </a>
+            <span dir="ltr">
+              © 2026 by{' '}
+              <a href="https://tomerchermesh.com" target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:text-foreground hover:underline">
+                Tomer Chermesh
+              </a>
+            </span>
           </p>
         </div>
       </footer>

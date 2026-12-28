@@ -84,7 +84,8 @@ service cloud.firestore {
         && isValidUser(request.resource.data)
         && request.resource.data.createdAt == request.time;
       allow update: if isOwner(userId) && isValidUser(request.resource.data) && keepsCreatedAt();
-      allow delete: if false;
+      // Owners delete their profile when they delete their account
+      allow delete: if isOwner(userId);
 
       match /loans/{loanId} {
         allow read: if isOwner(userId);

@@ -20,8 +20,17 @@ export const AppLayout: React.FC = () => {
           <span aria-hidden className="mx-2 text-border">
             |
           </span>
+          <a href="/privacy.html" className="underline-offset-4 hover:text-foreground hover:underline">
+            פרטיות
+          </a>
+          <span aria-hidden className="mx-2 text-border">
+            |
+          </span>
           <span dir="ltr" className="whitespace-nowrap">
-            © 2026 by Tomer Chermesh
+            © 2026 by{' '}
+            <a href="https://tomerchermesh.com" target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:text-foreground hover:underline">
+              Tomer Chermesh
+            </a>
           </span>
         </p>
       </footer>
