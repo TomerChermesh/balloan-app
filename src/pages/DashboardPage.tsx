@@ -2,6 +2,7 @@ import { AlertTriangleIcon, FileStackIcon, GitCompareArrowsIcon, PlusIcon, XIcon
 import type * as React from 'react'
 import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { InstallBanner } from '@/components/layout/InstallBanner'
 import { PageHeader } from '@/components/layout/PageHeader'
 import { PrimeRateDialog } from '@/components/layout/PrimeRateDialog'
 import { ConfirmDeleteDialog } from '@/components/loans/ConfirmDeleteDialog'
@@ -101,6 +102,8 @@ export const DashboardPage: React.FC = () => {
           </PrimeRateDialog>
         </Alert>
       )}
+
+      <InstallBanner />
 
       <section aria-label="סיכום" className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
         <MetricCard className="col-span-2 sm:col-span-1" label="הצעות שמורות" value={loans.length} />

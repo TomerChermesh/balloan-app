@@ -1,23 +1,28 @@
-import { LogOutIcon, SlidersHorizontalIcon } from 'lucide-react'
+import { LogOutIcon, SlidersHorizontalIcon, SmartphoneIcon } from 'lucide-react'
 import type * as React from 'react'
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { useAuth } from '@/hooks/use-auth'
+import { useInstall } from '@/hooks/use-install'
 import { getErrorMessage } from '@/utils/error'
 import { getInitials } from '@/utils/user'
+import { InstallSteps } from './InstallSteps'
 import { PrimeRateDialog } from './PrimeRateDialog'
 
 export const UserMenu: React.FC = () => {
   const { user, signOut } = useAuth()
   const [signingOut, setSigningOut] = useState(false)
   const [primeDialogOpen, setPrimeDialogOpen] = useState(false)
+  const [installSteps, setInstallSteps] = useState(false)
+  const install = useInstall()
   if (!user) return null
 
   return (
     <>
     <PrimeRateDialog open={primeDialogOpen} onOpenChange={setPrimeDialogOpen} />
+    <InstallSteps open={installSteps} onOpenChange={setInstallSteps} />
     <DropdownMenu dir="rtl">
       <DropdownMenuTrigger asChild>
         <button
@@ -42,6 +47,12 @@ export const UserMenu: React.FC = () => {
           <SlidersHorizontalIcon />
           ריבית פריים לסימולציה
         </DropdownMenuItem>
+        {install.canInstall && (
+          <DropdownMenuItem onSelect={() => (install.mode === 'prompt' ? void install.promptInstall() : setInstallSteps(true))}>
+            <SmartphoneIcon />
+            הוספה למסך הבית
+          </DropdownMenuItem>
+        )}
         <DropdownMenuItem
           disabled={signingOut}
           onSelect={async () => {
