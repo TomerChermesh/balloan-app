@@ -19,10 +19,11 @@ export const deleteAccount = async (): Promise<void> => {
   if (!user) throw new Error('Not signed in')
 
   const db = getDb()
+  // The profile goes first: if the database refuses, nothing else has been deleted yet
+  await deleteDoc(doc(db, 'users', user.uid))
   const loans = await getDocs(collection(db, 'users', user.uid, 'loans'))
   await Promise.all(loans.docs.map((d) => deleteDoc(d.ref)))
   await deleteDoc(doc(db, 'users', user.uid, 'settings', 'main'))
-  await deleteDoc(doc(db, 'users', user.uid))
 
   try {
     await deleteUser(user)
