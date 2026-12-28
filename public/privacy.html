@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>פרטיות · Balloan</title>
+    <meta name="description" content="מה Balloan שומר עליכם, עם מי הוא משתף, ואיך מוחקים הכול." />
+    <link rel="canonical" href="https://balloan.tomerchermesh.com/privacy.html" />
+    <link rel="icon" href="/favicon.svg" />
+    <meta name="theme-color" content="#14283b" />
+    <style>
+      :root { --bg: #f7f8f8; --ink: #14283b; --muted: #5b6b78; --line: #e2e8ec; --primary: #0d9488; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.7 Heebo, system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+      main { max-width: 44rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+      a { color: var(--primary); text-underline-offset: 4px; }
+      .home { display: inline-flex; align-items: center; gap: .6rem; color: var(--ink); font-weight: 700; font-size: 1.3rem; text-decoration: none; }
+      .home img { width: 34px; height: 34px; border-radius: 8px; }
+      h1 { font-size: 2.3rem; line-height: 1.15; margin: 2rem 0 .3rem; }
+      h2 { font-size: 1.2rem; margin: 2.2rem 0 .4rem; }
+      .muted { color: var(--muted); }
+      ul { padding-inline-start: 1.25rem; }
+      li { margin: .35rem 0; }
+      section.en { margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="home" href="/"><img src="/icon-192.png" alt="" />Balloan</a>
+      <h1>פרטיות</h1>
+      <p class="muted">עודכן ב-28 בדצמבר 2026 · <a href="#en">English</a></p>
+      <p>Balloan עוזר להשוות הצעות הלוואה. אין בו פרסומות, הוא לא עוקב אחריכם, והנתונים שלכם לא נמכרים ולא משותפים.</p>
+
+      <h2>מה נשמר</h2>
+      <p>כשמתחברים עם חשבון Google, נשמרים ב-Firebase של Google, תחת החשבון שלכם בלבד:</p>
+      <ul>
+        <li>השם וכתובת האימייל מחשבון ה-Google;</li>
+        <li>ההצעות שהזנתם: שם ההצעה, שם המלווה, סכום, ריבית, תקופה, שיטת החזר, בלון, עמלות, קנס פירעון מוקדם והערות;</li>
+        <li>הגדרה אחת: ריבית הפריים שבחרתם לסימולציה.</li>
+      </ul>
+      <p>חוקי האבטחה של מסד הנתונים מאפשרים רק לכם לקרוא או לשנות את המידע הזה. Balloan לא מבקש גישה לחשבון הבנק, לא מבקש מספר תעודת זהות ולא רואה את סיסמת ה-Google שלכם.</p>
+
+      <h2>מה נשלח ולמי</h2>
+      <ul>
+        <li><strong>Google (Firebase):</strong> ההתחברות ושמירת הנתונים.</li>
+        <li><strong>Vercel:</strong> אחסון האתר עצמו.</li>
+      </ul>
+      <p>החישובים רצים בדפדפן שלכם. שום מידע לא נשלח למלווים, לבנקים או למפרסמים, ולא משמש לאימון מודלים של AI.</p>
+
+      <h2>מחיקת הנתונים</h2>
+      <p>בתפריט המשתמש ← "מחיקת החשבון" נמחקות כל ההצעות, ההגדרות והפרופיל, וגם חשבון ההתחברות עצמו. המחיקה מיידית ואי אפשר לבטל אותה. אפשר גם להסיר את הגישה של Balloan מחשבון ה-Google ב-<a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">myaccount.google.com/permissions</a>.</p>
+
+      <h2>עוגיות</h2>
+      <p>Balloan לא משתמש בעוגיות פרסום או מעקב. Firebase שומר בדפדפן את מצב ההתחברות כדי שלא תצטרכו להתחבר בכל פעם.</p>
+
+      <h2>יצירת קשר</h2>
+      <p>שאלות: פתחו issue ב-<a href="https://github.com/TomerChermesh/balloan-app/issues" target="_blank" rel="noopener noreferrer">GitHub</a>. את Balloan בנה <a href="https://tomerchermesh.com" target="_blank" rel="noopener noreferrer">תומר חרמש</a>.</p>
+
+      <section class="en" id="en" dir="ltr" lang="en">
+        <h1>Privacy</h1>
+        <p class="muted">Updated 28 December 2026</p>
+        <p>Balloan helps you compare loan offers. It has no ads, doesn't track you, and your data is not sold or shared.</p>
+        <h2>What is stored</h2>
+        <p>When you sign in with Google, Balloan stores in Google's Firebase, under your account only: your Google name and email; the offers you enter (name, lender, amount, interest, term, repayment method, balloon, fees, prepayment penalty and notes); and one setting, the prime rate you chose for simulations. Database rules let only you read or change this data. Balloan never asks for bank access or ID numbers and never sees your Google password.</p>
+        <h2>What is shared, and with whom</h2>
+        <p>Google (Firebase) for sign-in and storage, and Vercel for hosting the site. Calculations run in your browser. Nothing is sent to lenders, banks or advertisers, or used to train AI models.</p>
+        <h2>Deleting your data</h2>
+        <p>User menu &rarr; Delete account removes every offer, your settings and profile, and the sign-in account itself, immediately and for good. You can also remove Balloan's access at <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">myaccount.google.com/permissions</a>.</p>
+        <h2>Cookies</h2>
+        <p>No advertising or tracking cookies. Firebase keeps your sign-in state in the browser.</p>
+        <h2>Contact</h2>
+        <p>Questions: open an issue on <a href="https://github.com/TomerChermesh/balloan-app/issues" target="_blank" rel="noopener noreferrer">GitHub</a>. Balloan is made by <a href="https://tomerchermesh.com" target="_blank" rel="noopener noreferrer">Tomer Chermesh</a>.</p>
+      </section>
+    </main>
+  </body>
+</html>

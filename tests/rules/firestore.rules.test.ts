@@ -121,10 +121,14 @@ describe('user document', () => {
     await assertFails(updateDoc(doc(db, 'users', ALICE), { createdAt: Timestamp.fromMillis(0), updatedAt: serverTimestamp() }))
   })
 
-  it('rejects unknown fields and cannot be deleted', async () => {
+  it('rejects unknown fields', async () => {
     const db = dbAs(ALICE)
     await assertFails(updateDoc(doc(db, 'users', ALICE), { isAdmin: true, updatedAt: serverTimestamp() }))
-    await assertFails(deleteDoc(doc(db, 'users', ALICE)))
+  })
+
+  it('only the owner can delete the profile', async () => {
+    await assertFails(deleteDoc(doc(dbAs(BOB), 'users', ALICE)))
+    await assertSucceeds(deleteDoc(doc(dbAs(ALICE), 'users', ALICE)))
   })
 })
 
