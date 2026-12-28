@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /loans
+Disallow: /compare
+Disallow: /__/
+
+Sitemap: https://balloan.tomerchermesh.com/sitemap.xml

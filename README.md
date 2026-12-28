@@ -1,5 +1,7 @@
 # Balloan
 
+**[→ Open Balloan](https://balloan.tomerchermesh.com)**
+
 Balloan is a minimal Hebrew (RTL) web app for comparing personal loan offers — especially balloon loans — side by side. Users sign in with Google, save offers to their own Firestore space, and see monthly payments, full schedules, balance charts, early-repayment simulations, and multi-offer comparisons.
 
 > Balloan is a simulation tool, not financial advice. Calculations assume nominal annual rates, no CPI linkage, and a constant user-supplied prime rate.
