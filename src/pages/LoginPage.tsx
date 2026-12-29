@@ -5,6 +5,7 @@ import { Navigate, useLocation } from 'react-router-dom'
 import { toast } from 'sonner'
 import { PaymentStrip } from '@/components/landing/PaymentStrip'
 import { BalloanLogo } from '@/components/layout/BalloanLogo'
+import { FeedbackLink } from '@/components/layout/FeedbackLink'
 import { Button } from '@/components/ui/button'
 import { LoadingState } from '@/components/ui/states'
 import { MAX_COMPARE } from '@/constants/comparison'
@@ -289,6 +290,7 @@ export const LoginPage: React.FC = () => {
             <a href="/privacy.html" className="underline-offset-4 hover:text-foreground hover:underline">
               פרטיות
             </a>
+            <FeedbackLink />
             <span dir="ltr">
               © 2026 by{' '}
               <a href="https://tomerchermesh.com" target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:text-foreground hover:underline">
