@@ -2,6 +2,7 @@ import type * as React from 'react'
 import { Outlet, ScrollRestoration } from 'react-router-dom'
 import { AppHeader } from './AppHeader'
 import { BuyMeACoffeeLink } from './BuyMeACoffeeLink'
+import { FeedbackLink } from './FeedbackLink'
 
 export const AppLayout: React.FC = () => {
   return (
@@ -23,6 +24,10 @@ export const AppLayout: React.FC = () => {
           <a href="/privacy.html" className="underline-offset-4 hover:text-foreground hover:underline">
             פרטיות
           </a>
+          <span aria-hidden className="mx-2 text-border">
+            |
+          </span>
+          <FeedbackLink />
           <span aria-hidden className="mx-2 text-border">
             |
           </span>
