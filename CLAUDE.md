@@ -1,4 +1,4 @@
-# balloan-app - working agreement
+# Balloan - working agreement
 
 Project standards and workflows are in `.cursor/rules/` and `.cursor/skills/`: read and follow them.
 
